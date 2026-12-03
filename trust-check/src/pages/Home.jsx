@@ -1,101 +1,97 @@
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
-import { Empty, ErrorBox, Loading, useAsync, dateText } from "../components/UI";
+import { ErrorBox, Loading, useAsync, dateText } from "../components/UI";
 import { useAuth } from "../context/AuthContext";
 import { query, rpc, configured } from "../lib/supabaseClient";
 import { CATEGORIES } from "../lib/community";
-function TrustIllustration() {
+
+// 창 모양은 장식이다. 닫기 아이콘을 가짜 버튼으로 만들지 않는다.
+function WindowBar({ title, yellow = false }) {
   return (
-    <div
-      className="trust-illustration"
-      aria-label="정보를 차분히 확인하는 방패와 문서 일러스트"
-      role="img"
-    >
-      <div className="orbit orbit-one" />
-      <div className="orbit orbit-two" />
-      <span className="orbit-dot dot-one" />
-      <span className="orbit-dot dot-two" />
-      <div className="floating-label label-secure">
-        <span className="mini-icon">
-          <Icon name="lock" size={16} />
-        </span>
-        안전한 정보 습관
-      </div>
-      <div className="document document-back">
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="document document-front">
-        <div className="document-top">
-          <span className="document-symbol">
-            <Icon name="file" size={20} />
-          </span>
-          <span className="tiny-lines">
-            <i />
-            <i />
-          </span>
-          <Icon name="search" size={22} />
-        </div>
-        <div className="doc-line long" />
-        <div className="doc-line medium" />
-        <div className="doc-highlight">
-          <span />
-          <span />
-        </div>
-        <div className="doc-line long" />
-        <div className="doc-line short" />
-        <div className="doc-bottom">
-          <span />
-          <span />
-        </div>
-      </div>
-      <div className="hero-shield">
-        <svg viewBox="0 0 170 195" fill="none">
-          <defs>
-            <linearGradient
-              id="shield-gradient"
-              x1="20"
-              y1="20"
-              x2="150"
-              y2="180"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#4c84ff" />
-              <stop offset="1" stopColor="#184abb" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M85 6 160 33v58c0 49-75 96-75 96S10 140 10 91V33L85 6Z"
-            fill="url(#shield-gradient)"
-            stroke="#82aaff"
-            strokeWidth="4"
-          />
-          <path
-            d="M85 25 144 46v44c0 34-59 76-59 76S26 124 26 90V46l59-21Z"
-            stroke="white"
-            strokeOpacity=".23"
-            strokeWidth="2"
-          />
-          <path
-            d="m54 93 22 22 43-47"
-            stroke="white"
-            strokeWidth="12"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
-      <div className="floating-label label-check">
-        <span className="small-check">✓</span>믿기 전에, 한 번 더
-      </div>
-      <span className="illustration-plus plus-one">+</span>
-      <span className="illustration-plus plus-two">+</span>
+    <div className={`window-bar${yellow ? " yellow" : ""}`}>
+      <span className="window-dots" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+      <span>{title}</span>
+      <span className="window-cross" aria-hidden="true">
+        ×
+      </span>
     </div>
   );
 }
+
+function NoteCharacter() {
+  return (
+    <svg
+      className="note-character"
+      viewBox="0 0 160 142"
+      fill="none"
+      role="img"
+      aria-label="돋보기로 정보를 살펴보는 메모지 캐릭터"
+    >
+      <g stroke="#493D32" strokeWidth="4" strokeLinejoin="miter">
+        <path
+          d="M29 20H98V32H111V111H99V123H29V111H17V32H29V20Z"
+          fill="#FFF6E2"
+        />
+        <path d="M40 35H87M40 47H74" stroke="#A8B89A" />
+        <path d="M41 66V73M77 66V73M48 85V91H69V85" />
+        <path d="M35 123V133H47M82 123V133H94" />
+        <path
+          d="M110 60H130V67H138V88H130V96H110V88H102V67H110V60Z"
+          fill="#A8B89A"
+        />
+        <path d="M114 70H126V84H114V70Z" fill="#FFF6E2" strokeWidth="2" />
+        <path d="M133 92 148 108 143 114 128 98" fill="#493D32" />
+        <path d="M15 85H6V76M109 109H121V101" />
+      </g>
+      <path d="M31 78H41V82H31ZM78 78H88V82H78Z" fill="#A8B89A" />
+      <path
+        d="M143 27V41M136 34H150M9 9V19M4 14H14"
+        stroke="#A8B89A"
+        strokeWidth="3"
+      />
+    </svg>
+  );
+}
+
+function CheckNote() {
+  return (
+    <aside className="check-note" aria-label="정보를 확인하는 세 가지 습관">
+      <WindowBar title="확인노트.txt — 메모장" />
+      <div className="check-note-body">
+        <span className="note-caption">인터넷을 읽는 나만의 기준</span>
+        <h2>
+          급할수록,
+          <br />
+          <span>천천히 확인하기.</span>
+        </h2>
+        <ul className="note-checks">
+          <li>
+            <span aria-hidden="true">□</span> 이름만 보고 믿지 않기
+          </li>
+          <li>
+            <span aria-hidden="true">□</span> 출처와 날짜 살펴보기
+          </li>
+          <li>
+            <span aria-hidden="true">□</span> 공식 경로에서 직접 확인하기
+          </li>
+        </ul>
+        <div className="note-bottom">
+          <span className="paper-label">출처 · 날짜 · 공식 경로</span>
+          <NoteCharacter />
+        </div>
+      </div>
+      <span className="note-tape" aria-hidden="true" />
+    </aside>
+  );
+}
+
 export default function Home() {
   const { user, profile } = useAuth();
+  // 기존 공개 사례 조회와 본인 통계를 그대로 사용한다. 디자인용 가짜 기록은 넣지 않는다.
   const posts = useAsync(
     () =>
       configured
@@ -114,260 +110,245 @@ export default function Home() {
     () => (user ? rpc("get_my_stats") : Promise.resolve(null)),
     [user?.id],
   );
+
   return (
-    <>
-      <section className="hero">
-        <div className="hero-inner">
-          <div className="hero-copy">
-            <span className="hero-kicker">
-              <span /> 더 안전한 디지털 일상을 위해
-            </span>
+    <div className="retro-home">
+      <section className="retro-hero">
+        <div className="hero-checker" aria-hidden="true" />
+        <div className="retro-hero-inner">
+          <div className="retro-hero-copy">
+            <span className="paper-label hero-label">나의 정보 확인 노트</span>
             <h1>
               인터넷의 모든 정보를
               <br />
               <span>믿어도 될까요?</span>
             </h1>
-            <p>
-              멈추고, 확인하고, 함께 배우세요.
+            <p className="hero-description">
+              익숙한 이름, 급한 요청, 그럴듯한 이야기.
               <br />
               TRUST CHECK에서 위험 신호를 직접 확인해보세요.
             </p>
-            <div className="hero-actions">
-              <Link className="button" to="/check">
-                <Icon name="search" size={19} />
-                정보 체크 시작하기
-              </Link>
-              <Link className="hero-secondary" to="/quiz">
-                나의 보안 판단력 알아보기
-              </Link>
-            </div>
-            <div className="hero-reassurance">
-              <Icon name="shield" size={17} /> 사실을 단정하지 않고, 확인하는
-              힘을 기릅니다.
-            </div>
+            <Link className="button hero-start" to="/check">
+              <Icon name="search" size={20} />
+              정보 체크 시작하기
+            </Link>
+            <p className="hero-small-note">
+              <Icon name="shield" size={17} /> 사실을 단정하지 않고, 확인할
+              부분을 함께 살펴요.
+            </p>
           </div>
-          <TrustIllustration />
+          <CheckNote />
+        </div>
+        <div className="hero-bottom-line">
+          <span>작은 확인이 만드는 안전한 디지털 일상</span>
+          <span aria-hidden="true">TRUST CHECK · CHECK BEFORE YOU TRUST</span>
         </div>
       </section>
+
       <div className="home-content">
-        <section className="start-section">
+        <section className="retro-start" aria-labelledby="start-title">
           <div className="section-top">
             <div>
-              <span className="eyebrow">CHECK & LEARN</span>
-              <h2>의심에서 시작하는 안전한 습관</h2>
-              <p className="section-description">
-                정보를 확인하고, 일상 속 위험 신호를 알아보는 연습을 해보세요.
-              </p>
+              <span className="eyebrow">확인하고, 연습하고</span>
+              <h2 id="start-title">오늘은 무엇을 확인할까요?</h2>
             </div>
-            <span className="section-side-note">
-              <Icon name="spark" size={16} /> 누구나 무료로 시작할 수 있어요
-            </span>
+            <p className="section-side-note">누구나 가볍게 시작할 수 있어요.</p>
           </div>
-          <div className="feature-grid">
-            <Link className="feature-card check-card" to="/check">
-              <span className="feature-icon">
-                <Icon name="search" size={30} />
-              </span>
-              <div className="feature-card-content">
-                <span className="card-eyebrow">믿기 전, 먼저 확인해요</span>
-                <h3>정보 신뢰도 체크</h3>
-                <p>
-                  문자·SNS·뉴스·공지에
-                  <br className="desktop-break" /> 위험 신호가 있는지
-                  확인해보세요.
-                </p>
-                <span className="feature-link">
-                  정보 체크하기 <span className="round-plus">+</span>
-                </span>
+          <div className="retro-tool-grid">
+            <article className="retro-check-tool">
+              <WindowBar title="정보 확인 작업실" />
+              <div className="tool-body">
+                <div className="tool-icon">
+                  <Icon name="search" size={30} />
+                </div>
+                <div>
+                  <span className="tool-caption">궁금한 내용을 가져오세요</span>
+                  <h3>정보 신뢰도 체크</h3>
+                  <p>문자·SNS·뉴스·공지에 위험 신호가 있는지 확인해보세요.</p>
+                  <div
+                    className="source-labels"
+                    aria-label="분석할 수 있는 정보 유형"
+                  >
+                    <span>문자</span>
+                    <span>SNS</span>
+                    <span>뉴스</span>
+                    <span>공지</span>
+                  </div>
+                  <Link className="button" to="/check">
+                    정보 체크하기
+                  </Link>
+                  <small className="tool-privacy">
+                    <Icon name="lock" size={14} />
+                    입력 내용은 브라우저 안에서만 분석해요.
+                  </small>
+                </div>
               </div>
-              <div className="mini-message" aria-hidden="true">
-                <span />
-                <span />
-                <i>
-                  <Icon name="search" size={23} />
-                </i>
-              </div>
-            </Link>
-            <Link className="feature-card quiz-card" to="/quiz">
-              <span className="feature-icon">
-                <Icon name="book" size={30} />
-              </span>
-              <div className="feature-card-content">
-                <span className="card-eyebrow">일상처럼, 실전처럼</span>
+            </article>
+            <article className="retro-quiz-tool">
+              <WindowBar title="보안 습관 연습장" yellow />
+              <div className="quiz-tool-body">
+                <div className="quiz-tool-heading">
+                  <span className="tool-caption">실제 상황처럼, 차근차근</span>
+                  <Icon name="book" size={30} />
+                </div>
                 <h3>피싱·허위정보 테스트</h3>
                 <p>
-                  실제 상황처럼 문제를 풀고
-                  <br className="desktop-break" /> 나의 보안 판단력을
-                  확인해보세요.
+                  실제 상황처럼 문제를 풀고 나의 보안 판단력을 확인해보세요.
                 </p>
-                <span className="feature-link">
-                  퀴즈 도전하기 <span className="round-plus">+</span>
-                </span>
+                <div className="quiz-tool-footer">
+                  <span>
+                    10문제 / 15문제
+                    <br />
+                    <small>비회원도 참여할 수 있어요.</small>
+                  </span>
+                  <Link className="button secondary" to="/quiz">
+                    퀴즈 풀기
+                  </Link>
+                </div>
               </div>
-              <div className="mini-quiz" aria-hidden="true">
-                <span>?</span>
-                <i>✓</i>
-              </div>
-            </Link>
+            </article>
           </div>
         </section>
-        <section className="principles">
-          <div className="principles-heading">
-            <span className="eyebrow">REMEMBER</span>
-            <h2>
-              이 세 가지만
-              <br className="desktop-break" /> 기억하세요.
+
+        <section className="habit-strip" aria-labelledby="habit-title">
+          <div className="habit-heading">
+            <span className="eyebrow">확인 습관</span>
+            <h2 id="habit-title">
+              이 세 가지를
+              <br />
+              기억하세요.
             </h2>
           </div>
-          <div className="principle">
-            <span className="principle-icon">
-              <Icon name="pause" />
-            </span>
-            <div>
-              <h3>멈추기</h3>
-              <p>
-                급하게 클릭하거나
-                <br />
-                답장하지 않기
-              </p>
-            </div>
-          </div>
-          <div className="principle">
-            <span className="principle-icon">
-              <Icon name="globe" />
-            </span>
-            <div>
-              <h3>공식 경로로 직접 확인</h3>
-              <p>
-                문자 속 링크 대신
-                <br />
-                공식 사이트나 앱 이용하기
-              </p>
-            </div>
-          </div>
-          <div className="principle">
-            <span className="principle-icon">
-              <Icon name="flag" />
-            </span>
-            <div>
-              <h3>신고하기</h3>
-              <p>
-                의심스러운 사례는
-                <br />
-                신고하거나 공유하기
-              </p>
-            </div>
-          </div>
+          <ol className="habit-list">
+            <li>
+              <Icon name="pause" size={24} />
+              <div>
+                <h3>멈추기</h3>
+                <p>급하게 클릭하거나 답장하지 않기</p>
+              </div>
+            </li>
+            <li>
+              <Icon name="globe" size={24} />
+              <div>
+                <h3>공식 경로로 직접 확인</h3>
+                <p>문자 속 링크 대신 공식 사이트나 앱 이용하기</p>
+              </div>
+            </li>
+            <li>
+              <Icon name="flag" size={24} />
+              <div>
+                <h3>신고하기</h3>
+                <p>의심스러운 사례는 신고하거나 공유하기</p>
+              </div>
+            </li>
+          </ol>
         </section>
-        <section className="community-section">
+
+        <section className="retro-community" aria-labelledby="community-title">
           <div className="section-top">
             <div>
-              <span className="eyebrow">TOGETHER, SAFER</span>
-              <h2>함께 확인하는 최근 사례</h2>
+              <span className="eyebrow">함께 쓰는 확인 노트</span>
+              <h2 id="community-title">최근 공유된 사례</h2>
               <p className="section-description">
-                누군가의 공유가, 다른 누군가의 안전이 됩니다.
+                피싱·스미싱 등 확인이 필요한 사례를 함께 살펴보세요.
               </p>
             </div>
             <Link className="subtle-link" to="/board">
-              커뮤니티 전체 보기 <span>+</span>
+              커뮤니티 전체 보기 <span aria-hidden="true">+</span>
             </Link>
           </div>
-          {posts.loading ? (
-            <Loading />
-          ) : posts.error ? (
-            <ErrorBox error={posts.error} retry={posts.reload} />
-          ) : posts.data?.length ? (
-            <div className="post-grid">
-              {posts.data.map((p) => (
-                <Link className="post-card" key={p.id} to={"/board/" + p.id}>
-                  <span className={"badge " + p.category}>
-                    {CATEGORIES[p.category]}
-                  </span>
-                  <h3>{p.title}</h3>
-                  <div className="post-meta">
-                    <span>{dateText(p.created_at)}</span>
-                    <span>댓글 {p.comment_count}</span>
-                  </div>
+          <div className="case-notebook">
+            <WindowBar title="우리의 사례 모음" />
+            {posts.loading ? (
+              <Loading />
+            ) : posts.error ? (
+              <ErrorBox error={posts.error} retry={posts.reload} />
+            ) : posts.data?.length ? (
+              <div className="case-rows">
+                {posts.data.map((p) => (
+                  <Link className="case-row" key={p.id} to={"/board/" + p.id}>
+                    <span className={"badge " + p.category}>
+                      {CATEGORIES[p.category]}
+                    </span>
+                    <h3>{p.title}</h3>
+                    <span className="case-date">{dateText(p.created_at)}</span>
+                    <span className="case-comments">
+                      댓글 {p.comment_count}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="case-empty">
+                <Icon name="file" size={33} />
+                <div>
+                  <h3>
+                    {configured
+                      ? "아직 공유된 사례가 없어요."
+                      : "최근 공유된 사례가 표시됩니다."}
+                  </h3>
+                  <p>
+                    {configured
+                      ? "개인정보를 가린 뒤, 확인이 필요했던 경험을 나눠주세요."
+                      : "Supabase 연결 후 공개된 실제 사례가 이곳에 표시됩니다."}
+                  </p>
+                </div>
+                <Link className="button secondary" to="/board">
+                  커뮤니티 둘러보기
                 </Link>
-              ))}
-            </div>
-          ) : (
-            <div className="community-empty">
-              <div className="empty-icon">
-                <Icon name="users" size={28} />
               </div>
-              <div>
-                <h3>
-                  {configured
-                    ? "첫 번째 사례를 나눠주세요"
-                    : "함께 만드는 더 안전한 인터넷"}
-                </h3>
-                <p>
-                  {configured
-                    ? "아직 공개된 사례가 없습니다. 개인정보를 가린 뒤 경험을 나눠보세요."
-                    : "Supabase를 연결하면 커뮤니티의 공개 사례가 여기에 표시됩니다."}
-                </p>
-              </div>
-              <Link className="button secondary" to="/board">
-                커뮤니티 둘러보기
-              </Link>
-            </div>
-          )}
+            )}
+          </div>
         </section>
-        {user ? (
-          <section className="member-banner">
-            <div>
-              <span className="eyebrow">MY SECURITY</span>
-              <h2>
-                {profile?.nickname || "회원"}님의 안전한 습관이 쌓이고 있어요.
-              </h2>
-              {stats.loading ? (
+
+        <section className="learning-record" aria-labelledby="record-title">
+          <div className="record-label">
+            <Icon name="chart" size={26} />
+            <span>나의 학습 기록</span>
+          </div>
+          <div className="record-content">
+            <h2 id="record-title">
+              {user
+                ? `${profile?.nickname || "회원"}님의 퀴즈 기록`
+                : "점수와 놓친 신호를 확인하세요."}
+            </h2>
+            {user ? (
+              stats.loading ? (
                 <Loading />
               ) : stats.error ? (
-                <ErrorBox error={stats.error} />
+                <ErrorBox error={stats.error} retry={stats.reload} />
               ) : (
-                <p>
-                  {stats.data?.count
-                    ? `최근 점수 ${stats.data.recent[0]?.score}점 · 총 ${stats.data.count}회 학습`
-                    : "첫 퀴즈를 풀고 나의 학습 기록을 시작해 보세요."}
-                </p>
-              )}
-              {stats.data?.recent?.slice(0, 3).map((a) => (
-                <Link
-                  className="activity-link"
-                  to={"/my/attempts/" + a.id}
-                  key={a.id}
-                >
-                  {dateText(a.created_at)} 퀴즈 · {a.score}점
-                </Link>
-              ))}
-            </div>
-            <Link className="button" to="/my">
-              나의 보안 확인
-            </Link>
-          </section>
-        ) : (
-          <section className="member-banner">
-            <span className="banner-icon">
-              <Icon name="chart" size={32} />
-            </span>
-            <div>
-              <h2>나의 보안 감각, 얼마나 자랐을까요?</h2>
-              <p>로그인하고 퀴즈 기록과 나만의 보안 통계를 확인해보세요.</p>
-            </div>
-            <Link className="button" to="/login">
-              나의 보안 기록 시작하기
-            </Link>
-          </section>
-        )}
-        <div className="home-disclaimer">
+                <>
+                  <p>
+                    {stats.data?.count
+                      ? `최근 점수 ${stats.data.recent[0]?.score}점 · 총 ${stats.data.count}회 학습`
+                      : "아직 완료한 퀴즈가 없습니다. 퀴즈를 풀면 기록을 확인할 수 있어요."}
+                  </p>
+                  <div className="record-links">
+                    {stats.data?.recent?.slice(0, 3).map((a) => (
+                      <Link key={a.id} to={"/my/attempts/" + a.id}>
+                        {dateText(a.created_at)} · {a.score}점
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              )
+            ) : (
+              <p>로그인하고 퀴즈 기록과 나만의 보안 통계를 모아보세요.</p>
+            )}
+          </div>
+          <Link className="button" to={user ? "/my" : "/login"}>
+            {user ? "나의 보안 확인" : "로그인하고 기록하기"}
+          </Link>
+        </section>
+        <p className="home-disclaimer">
           <Icon name="info" size={17} />
           <span>
-            TRUST CHECK는 규칙 기반 위험 신호 분석 도구입니다. 결과는 추가
-            확인을 돕기 위한 참고 정보입니다.
+            규칙 기반 위험 신호 분석은 추가 확인을 돕는 참고 정보입니다. 정보의
+            사실 여부를 판정하지 않습니다.
           </span>
-        </div>
+        </p>
       </div>
-    </>
+    </div>
   );
 }

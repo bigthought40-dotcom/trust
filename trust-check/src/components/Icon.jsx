@@ -1,23 +1,24 @@
+// 같은 두께의 단색 SVG를 사용해 기기별 이모지 모양 차이를 없앤다.
 const paths = {
-  shield: "M12 3 20 6v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z",
-  check: "m6 12 4 4 8-9",
-  search: "m20 20-5-5 M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13",
-  book: "M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4V4Zm9 3a3 3 0 0 1 3-3h5v14h-4a4 4 0 0 0-4 3",
+  shield: "M9 3h6v2h5v9h-2v3h-3v3H9v-3H6v-3H4V5h5V3Z",
+  check: "m7 11 4 4 6-7",
+  search: "M6 3h8v2h3v3h2v6h-2v3h-3v2H8v-2H5v-3H3V8h2V5h1V3Z M16 17l5 5",
+  book: "M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3V4Z M12 6v15 M6 8h3 M15 8h3 M6 12h3 M15 12h3",
   users:
-    "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",
-  lock: "M5 10h14v11H5Z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3",
-  clock: "M12 8v5l3 2 M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0",
-  pause: "M9 5v14 M15 5v14",
-  flag: "M5 21V3 M5 4c6-4 8 4 15 0v10c-7 4-9-4-15 0",
-  chart: "M4 3v17h17 M8 15v-4 M13 15V6 M18 15V9",
-  info: "M12 11v6 M12 7h.01 M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0",
-  mail: "M3 5h18v14H3Z m0 0 9 8 9-8",
-  menu: "M4 6h16 M4 12h16 M4 18h16",
-  close: "m6 6 12 12 M6 18 18 6",
+    "M6 3h5v2h2v5h-2v2H6v-2H4V5h2V3Z M2 21v-5h2v-2h10v2h2v5 M17 5h3v2h2v5h-2v2h-3 M19 17h3v4",
+  lock: "M5 10h14v11H5V10Z M8 10V5h2V3h4v2h2v5 M12 14v3",
+  clock: "M7 3h10v2h3v3h2v9h-3v3H5v-3H2V8h2V5h3V3Z M12 7v6h4",
+  pause: "M7 5h3v14H7V5Z M14 5h3v14h-3V5Z",
+  flag: "M5 22V3h14v10H5 M5 6h14 M12 3v10",
+  chart: "M3 3v18h18 M7 17v-6h3v6 M13 17V6h3v11 M19 17v-8h2v8",
+  info: "M6 3h12v2h3v14h-3v2H6v-2H3V5h3V3Z M12 7v1 M12 11v6",
+  mail: "M3 5h18v14H3V5Z M3 6l9 7 9-7",
+  menu: "M3 5h18 M3 12h18 M3 19h18",
+  close: "m5 5 14 14 M5 19 19 5",
   globe:
-    "M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0 M3 12h18 M12 3c5 5 5 13 0 18-5-5-5-13 0-18",
-  spark: "m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z",
-  file: "M14 2H5v20h14V7l-5-5Z M14 2v6h5 M8 12h8 M8 16h6",
+    "M7 3h10v2h3v3h2v8h-2v3h-3v2H7v-2H4v-3H2V8h2V5h3V3Z M2 12h20 M9 3v18 M15 3v18",
+  spark: "M10 3h4v5h2v2h5v4h-5v2h-2v5h-4v-5H8v-2H3v-4h5V8h2V3Z",
+  file: "M5 2h10v3h4v17H5V2Z M15 2v5h4 M8 11h8 M8 15h8 M8 19h5",
 };
 export default function Icon({ name = "shield", size = 24, ...props }) {
   return (
@@ -28,8 +29,8 @@ export default function Icon({ name = "shield", size = 24, ...props }) {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
       aria-hidden="true"
       {...props}
     >

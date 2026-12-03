@@ -45,7 +45,7 @@ export default function Layout() {
   useEffect(() => {
     setOpen(false);
     window.scrollTo(0, 0);
-    document.title = "TRUST CHECK · 믿기 전에, 한 번 더";
+    document.title = "TRUST CHECK · 정보 확인 노트";
   }, [location.pathname]);
   useEffect(() => {
     if (!open) return;
@@ -95,6 +95,19 @@ export default function Layout() {
       <a className="skip-link" href="#main">
         본문 바로가기
       </a>
+      <div className="desktop-strip" aria-hidden="true">
+        <div className="desktop-strip-inner">
+          <span>
+            <span className="window-dots">
+              <i />
+              <i />
+              <i />
+            </span>{" "}
+            TRUST CHECK / 정보 확인 작업실
+          </span>
+          <span>문자 · SNS · 뉴스 · 공지</span>
+        </div>
+      </div>
       <header className="site-header">
         <div className="header-inner">
           <Link to="/" className="brand" aria-label="TRUST CHECK 홈">
@@ -163,7 +176,7 @@ export default function Layout() {
             <Link className="brand footer-brand" to="/">
               <Icon size={22} /> TRUST CHECK
             </Link>
-            <p>믿기 전에 한 번 더, 안전한 디지털 습관.</p>
+            <p>출처를 살펴보고, 공식 경로에서 확인해요.</p>
           </div>
           <div className="footer-links">
             <Link to="/privacy">개인정보 처리방침</Link>

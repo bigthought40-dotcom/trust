@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { rpc, configured } from "../lib/supabaseClient";
-import { SIGNALS } from "../lib/signals";
+import { SIGNALS, gradeLabel } from "../lib/signals";
 import { defangText } from "../lib/defang";
 import {
   PageHeading,
@@ -331,7 +331,8 @@ export function QuizPlay() {
           <div className="chip-row">
             {feedback.signals.map((code) => (
               <span className="badge neutral" key={code}>
-                {SIGNALS[code]?.icon} {SIGNALS[code]?.name}
+                <Icon name={SIGNALS[code]?.icon} size={17} />{" "}
+                {SIGNALS[code]?.name}
               </span>
             ))}
           </div>
@@ -420,10 +421,7 @@ export function AttemptResult() {
   );
   return (
     <div className="container narrow">
-      <PageHeading
-        eyebrow="YOUR QUIZ RESULT"
-        title="확인하는 습관이 한 단계 자랐어요"
-      >
+      <PageHeading eyebrow="YOUR QUIZ RESULT" title="이번 퀴즈 결과">
         {dateText(a.completed_at)} 학습 기록 · 점수는 이번 가상 문제에 대한
         결과입니다.
       </PageHeading>
@@ -439,7 +437,7 @@ export function AttemptResult() {
           {a.score}
           <span>점</span>
         </div>
-        <h2>{a.grade}</h2>
+        <h2>{gradeLabel(a.grade)}</h2>
         <p>
           {a.question_count}문제 중 {a.correct_count}문제 정답 · 잘 모르겠어요{" "}
           {a.answers.filter((x) => x.choice === "unknown").length}개
@@ -472,7 +470,8 @@ export function AttemptResult() {
         {Object.entries(signals).map(([code, s]) => (
           <div className="signal-bar" key={code}>
             <span>
-              {SIGNALS[code]?.icon} {SIGNALS[code]?.name}
+              <Icon name={SIGNALS[code]?.icon} size={17} />{" "}
+              {SIGNALS[code]?.name}
             </span>
             <progress max={s.total} value={s.correct} />
             <strong>
@@ -530,7 +529,8 @@ export function AttemptResult() {
                 {answer.signals.map((code) => (
                   <div key={code}>
                     <strong>
-                      {SIGNALS[code]?.icon} {SIGNALS[code]?.name}
+                      <Icon name={SIGNALS[code]?.icon} size={17} />{" "}
+                      {SIGNALS[code]?.name}
                     </strong>
                     <p>{SIGNALS[code]?.description}</p>
                     <p>{SIGNALS[code]?.tip}</p>

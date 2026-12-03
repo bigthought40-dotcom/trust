@@ -32,10 +32,7 @@ export default function Check() {
   }
   return (
     <div className="container narrow">
-      <PageHeading
-        eyebrow="INFORMATION CHECK"
-        title="믿기 전에, 한 번 더 확인해요"
-      >
+      <PageHeading eyebrow="INFORMATION CHECK" title="정보 신뢰도 체크">
         문자부터 SNS 게시글까지, 추가 확인이 필요한 위험 신호를 찾아보세요.
       </PageHeading>
       <div className="workspace-grid">
@@ -115,7 +112,7 @@ export default function Check() {
             <div>
               <span className="eyebrow">위험 신호 분석 결과</span>
               <h2>
-                {result.level.icon} {result.level.label}
+                <Icon name={result.level.icon} size={25} /> {result.level.label}
               </h2>
               <p>
                 확인이 필요한 위험 신호{" "}
@@ -153,7 +150,9 @@ export default function Check() {
               {result.findings.length ? (
                 result.findings.map((f) => (
                   <article className="finding" key={f.id}>
-                    <span>{f.icon}</span>
+                    <span>
+                      <Icon name={f.icon} size={23} />
+                    </span>
                     <div>
                       <h3>{f.name} 관련 신호가 발견되었습니다.</h3>
                       <p>{f.description}</p>
@@ -227,7 +226,7 @@ export default function Check() {
       ) : (
         <div className="check-help">
           <Icon name="shield" size={32} />
-          <h3>판정보다 중요한 건, 확인하는 습관</h3>
+          <h3>분석 결과를 확인하는 방법</h3>
           <p>
             14가지 위험 신호를 규칙에 따라 살펴봅니다.
             <br />

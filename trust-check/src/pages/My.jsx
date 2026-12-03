@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { supabase, rpc } from "../lib/supabaseClient";
 import { removeImages } from "../lib/imageUtils";
-import { SIGNALS } from "../lib/signals";
+import { SIGNALS, gradeLabel } from "../lib/signals";
 import { validateNickname } from "../lib/validators";
 import {
   PageHeading,
@@ -42,7 +42,7 @@ function Trend({ attempts }) {
               x2="575"
               y1={160 - v * 1.3}
               y2={160 - v * 1.3}
-              stroke="#e3e9f2"
+              stroke="#C6BEA5"
             />
             <text x="4" y={165 - v * 1.3}>
               {v}
@@ -52,7 +52,7 @@ function Trend({ attempts }) {
         <polyline
           points={points}
           fill="none"
-          stroke="#245be0"
+          stroke="#354D35"
           strokeWidth="3"
         />
         {rows.map((a, i) => (
@@ -61,7 +61,7 @@ function Trend({ attempts }) {
               cx={40 + i * (520 / Math.max(1, rows.length - 1))}
               cy={160 - a.score * 1.3}
               r="5"
-              fill="#245be0"
+              fill="#354D35"
             />
             <text
               x={40 + i * (520 / Math.max(1, rows.length - 1))}
@@ -82,9 +82,14 @@ function Breakdown({ rows, count, isSignal = false }) {
     <div className="stats-row" key={row.key}>
       <div>
         <strong>
-          {isSignal
-            ? `${SIGNALS[row.key]?.icon} ${SIGNALS[row.key]?.name}`
-            : row.key}
+          {isSignal ? (
+            <>
+              <Icon name={SIGNALS[row.key]?.icon} size={17} />{" "}
+              {SIGNALS[row.key]?.name}
+            </>
+          ) : (
+            row.key
+          )}
         </strong>
         <small>
           {row.total}문제 · 잘 모르겠어요 {row.unknown}개
@@ -99,12 +104,12 @@ function Breakdown({ rows, count, isSignal = false }) {
             aria-label={`정답률 ${Math.round((row.correct / row.total) * 100)}%`}
             role="img"
           >
-            <rect width="120" height="12" rx="6" fill="#edf1f7" />
+            <rect width="120" height="12" rx="6" fill="#E4DCC5" />
             <rect
               width={(120 * row.correct) / row.total}
               height="12"
               rx="6"
-              fill="#245be0"
+              fill="#354D35"
             />
           </svg>
           <strong>{Math.round((row.correct / row.total) * 100)}%</strong>
@@ -278,7 +283,7 @@ export default function My() {
                 >
                   <span>{dateText(a.created_at)}</span>
                   <strong>{a.score}점</strong>
-                  <span>{a.grade}</span>
+                  <span>{gradeLabel(a.grade)}</span>
                   <span>상세 보기</span>
                 </Link>
               ))

@@ -1,10 +1,10 @@
 export const CATEGORIES = {
-  phishing: "🎣 피싱",
-  smishing: "📱 스미싱",
-  misinfo: "📰 가짜뉴스",
-  ai: "🤖 AI 생성 콘텐츠",
-  account: "🔐 계정 보안",
-  other: "❓ 기타",
+  phishing: "피싱",
+  smishing: "스미싱",
+  misinfo: "가짜뉴스",
+  ai: "AI 생성 콘텐츠",
+  account: "계정 보안",
+  other: "기타",
 };
 export const REASONS = {
   misinfo: "허위정보",
