@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+  <body
+    style="
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      padding: 32px;
+      color: #172744;
+    "
+  >
+    <h1>TRUST CHECK</h1>
+    <h2>이메일 인증 코드</h2>
+    <p>가입 화면에 다음 코드를 입력해 주세요.</p>
+    <p style="font-size: 32px; letter-spacing: 8px; font-weight: bold">
+      {{ .Token }}
+    </p>
+    <p>
+      요청하지 않은 메일이라면 무시해 주세요. 인증 코드를 다른 사람에게 알려주지
+      마세요.
+    </p>
+  </body>
+</html>
